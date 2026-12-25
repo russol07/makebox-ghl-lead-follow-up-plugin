@@ -1,0 +1,326 @@
+<!doctype html> <meta charset="utf-8" /><meta
+  name="viewport"
+  content="width=device-width,initial-scale=1"
+/><title>Lead Follow-Up</title>
+<style>
+  :root {
+    color-scheme: light dark;
+    --a: #d9480f;
+    --bg: light-dark(#fff, #1c1c1b);
+    --ink: light-dark(#1a1917, #f2f1ee);
+    --mute: light-dark(#66635d, #b3b0a9);
+    --line: light-dark(#e3e0d9, #3b3a38);
+    --soft: light-dark(#f7f6f3, #282726);
+    --d: light-dark(#c2410c, #fb923c);
+  }
+  * {
+    box-sizing: border-box;
+  }
+  body {
+    margin: 0;
+    padding: 16px;
+    background: var(--bg);
+    color: var(--ink);
+    font:
+      15px/1.5 system-ui,
+      sans-serif;
+  }
+  main {
+    max-width: 760px;
+    margin: auto;
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    padding: 18px;
+  }
+  h1 {
+    font-size: 19px;
+    line-height: 1.3;
+    margin: 0 0 4px;
+  }
+  h2 {
+    font-size: 15px;
+    line-height: 1.35;
+    margin: 0;
+  }
+  p {
+    margin: 0;
+  }
+  .m {
+    color: var(--mute);
+    font-size: 14px;
+  }
+  .r {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 14px;
+  }
+  button {
+    font:
+      600 15px system-ui,
+      sans-serif;
+    min-height: 44px;
+    padding: 0 16px;
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    background: none;
+    color: inherit;
+    cursor: pointer;
+  }
+  button.go {
+    background: var(--ink);
+    color: var(--bg);
+    border-color: var(--ink);
+  }
+  button[aria-pressed="true"] {
+    border-color: var(--d);
+    box-shadow: inset 0 0 0 1px var(--d);
+  }
+  button:focus-visible,
+  input:focus-visible,
+  select:focus-visible,
+  [tabindex]:focus-visible {
+    outline: 3px solid var(--d);
+    outline-offset: 2px;
+  }
+  .t {
+    border: 1px solid var(--line);
+    border-radius: 8px;
+    padding: 4px 9px;
+    font-size: 14px;
+  }
+  .t b {
+    font-weight: 500;
+    color: var(--mute);
+    font-size: 12px;
+    margin-left: 6px;
+  }
+  textarea {
+    width: 100%;
+    min-height: 90px;
+    margin-top: 12px;
+    padding: 10px;
+    font:
+      14px/1.5 system-ui,
+      sans-serif;
+    color: inherit;
+    background: var(--soft);
+    border: 1px solid var(--line);
+    border-radius: 10px;
+  }
+  .l {
+    border-top: 1px solid var(--line);
+    padding: 14px 0;
+    display: grid;
+    grid-template-columns: 32px 1fr;
+    gap: 4px 10px;
+  }
+  .l:first-child {
+    border: 0;
+  }
+  .l input {
+    width: 22px;
+    height: 22px;
+    margin: 1px 0 0;
+    accent-color: var(--d);
+  }
+  .h {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px 10px;
+    align-items: baseline;
+  }
+  .w {
+    color: var(--d);
+    font-weight: 600;
+    font-size: 14px;
+  }
+  .q {
+    background: var(--soft);
+    border-radius: 4px 12px 12px 12px;
+    padding: 8px 12px;
+    margin-top: 6px;
+    overflow-wrap: anywhere;
+  }
+  .l textarea {
+    field-sizing: content;
+    resize: none;
+    min-height: 60px;
+    margin-top: 8px;
+    border-color: var(--d);
+    border-radius: 12px 4px 12px 12px;
+    font-size: 15px;
+    background: var(--bg);
+  }
+  .off {
+    opacity: 0.55;
+  }
+  .c {
+    font-size: 12px;
+    color: var(--mute);
+    text-align: right;
+  }
+</style>
+<main>
+  <h1 id="ti"></h1>
+  <p class="m" id="su"></p>
+  <div id="li" style="margin-top: 8px"></div>
+  <div class="r" id="act"></div>
+  <p class="m" id="say" role="status" style="margin-top: 10px"></p>
+</main>
+<script>
+  {
+    const D = /*DATA*/ {
+      "title": "5 leads are waiting",
+      "summary": "Longest wait: 3 days",
+      "leads": [
+        {
+          "id": "c1",
+          "name": "Maya R.",
+          "channel": "SMS",
+          "waited": "3 days",
+          "last": "Hi, how much is a deep clean for a 2 bedroom?",
+          "reply":
+            "Hi Maya, it's Riverside. A deep clean depends on the size of the place. Is it one bathroom or two?"
+        },
+        {
+          "id": "c2",
+          "name": "Jon P.",
+          "channel": "Email",
+          "waited": "26 hours",
+          "last": "Do you work on Saturdays? I need it done before the 12th.",
+          "reply":
+            "Hi Jon, thanks for writing. Which Saturday before the 12th suits you, morning or afternoon?"
+        },
+        {
+          "id": "c3",
+          "name": "Lena K.",
+          "channel": "Instagram",
+          "waited": "5 hours",
+          "last": "Can I move my booking to next week?",
+          "reply": "Hi Lena, I will check. Which day next week is best for you?"
+        },
+        {
+          "id": "c4",
+          "name": "Sam O.",
+          "channel": "SMS",
+          "waited": "2 hours",
+          "last": "Call me please",
+          "reply": "Hi Sam, it's Riverside. Is now a good time, or should we call after 5 pm?"
+        },
+        {
+          "id": "c5",
+          "name": "Ivy T.",
+          "channel": "SMS",
+          "waited": "40 minutes",
+          "last": "Is the offer still on?",
+          "reply": null
+        }
+      ],
+      "labels": {
+        "note": "Nothing in your CRM changes until you confirm in the chat.",
+        "sent": "Your choice is in the message box. Send it to continue.",
+        "copied": "Copied. Paste it into the chat.",
+        "copyThis": "Copy this text into the chat.",
+        "reply": "Your reply to",
+        "none": "No reply yet. Tell Claude what to answer.",
+        "chars": "characters",
+        "use": "Use these replies",
+        "pick": "Tick at least one lead."
+      }
+    } /*END*/;
+    const $ = (s) => document.querySelector(s),
+      el = (t, c, x) => {
+        const e = document.createElement(t);
+        if (c) e.className = c;
+        if (x != null) e.textContent = x;
+        return e;
+      },
+      n = (v) => (v == null ? "–" : Number(v).toLocaleString());
+    const send = async (t, only) => {
+      const s = $("#say");
+      if (!only && typeof sendPrompt === "function") {
+        sendPrompt(t);
+        s.textContent = D.labels.sent;
+        return;
+      }
+      try {
+        await navigator.clipboard.writeText(t);
+        s.textContent = D.labels.copied;
+      } catch {
+        let a = $("#cp");
+        if (!a) {
+          a = el("textarea");
+          a.id = "cp";
+          a.setAttribute("aria-label", D.labels.copyThis);
+          s.after(a);
+        }
+        a.value = t;
+        a.select();
+        s.textContent = D.labels.copyThis;
+      }
+    };
+    const btn = (x, f, go) => {
+      const b = el("button", go ? "go" : "", x);
+      b.type = "button";
+      b.onclick = f;
+      return b;
+    };
+    const L = D.labels,
+      X = D.leads.map((l) => ({ ...l, on: !!l.reply }));
+    $("#ti").textContent = D.title;
+    $("#su").textContent = D.summary;
+    const go = btn(
+        "",
+        () => {
+          const p = X.filter((l) => l.on && (l.reply || "").trim());
+          p.length
+            ? send(
+                L.use +
+                  " (" +
+                  p.length +
+                  "):\n" +
+                  p.map((l) => l.name + ", " + l.channel + " [" + l.id + "]: " + l.reply.trim()).join("\n")
+              )
+            : ($("#say").textContent = L.pick);
+        },
+        1
+      ),
+      cnt = () => (go.textContent = L.use + " (" + X.filter((l) => l.on).length + ")");
+    X.forEach((l) => {
+      const s = el("section", "l" + (l.on ? "" : " off")),
+        i = el("input"),
+        b = el("div"),
+        h = el("div", "h");
+      i.type = "checkbox";
+      i.checked = l.on;
+      i.disabled = !l.reply;
+      i.setAttribute("aria-label", l.name);
+      i.onchange = () => {
+        l.on = i.checked;
+        s.classList.toggle("off", !l.on);
+        cnt();
+      };
+      h.append(el("h2", "", l.name), el("span", "m", l.channel), el("span", "w", l.waited));
+      b.append(h, el("p", "q", l.last));
+      if (l.reply) {
+        const a = el("textarea"),
+          c = el("p", "c");
+        a.value = l.reply;
+        a.setAttribute("aria-label", L.reply + " " + l.name);
+        const u = () => {
+          l.reply = a.value;
+          c.textContent = [...a.value].length + " " + L.chars;
+        };
+        a.oninput = u;
+        u();
+        b.append(a, c);
+      } else b.append(el("p", "m", L.none));
+      s.append(i, b);
+      $("#li").append(s);
+    });
+    cnt();
+    $("#act").append(go);
+    $("#say").textContent = D.labels.note;
+  }
+</script>

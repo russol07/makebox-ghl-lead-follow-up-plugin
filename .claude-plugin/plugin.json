@@ -1,0 +1,32 @@
+{
+  "name": "makebox-ghl-lead-follow-up",
+  "displayName": "Lead Follow-Up for GoHighLevel",
+  "version": "0.1.0",
+  "description": "See which GoHighLevel leads are waiting for an answer, get a ready SMS or email for each one, and send only what you approve. Also finds leads that went quiet, sets reminders and shows who replied.",
+  "author": {
+    "name": "MakeBox AI",
+    "email": "sales@makebox.ai",
+    "url": "https://makebox.ai"
+  },
+  "homepage": "https://mcp.makebox.ai/account/about.html",
+  "repository": "https://github.com/russol07/makebox-ghl-lead-follow-up-plugin",
+  "license": "LicenseRef-MakeBox-Proprietary",
+  "icon": "./.claude-plugin/icon.png",
+  "privacyPolicyUrl": "https://mcp.makebox.ai/account/privacy-ghl.html",
+  "termsOfServiceUrl": "https://mcp.makebox.ai/account/terms-ghl.html",
+  "supportUrl": "https://mcp.makebox.ai/account/support-ghl.html",
+  "keywords": [
+    "gohighlevel lead follow up",
+    "ghl follow up",
+    "lead follow up sms",
+    "unanswered leads",
+    "speed to lead",
+    "re-engage leads",
+    "crm follow up",
+    "sales follow up",
+    "gohighlevel",
+    "ghl",
+    "highlevel",
+    "makebox"
+  ]
+}
