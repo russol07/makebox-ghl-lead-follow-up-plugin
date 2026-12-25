@@ -2,7 +2,7 @@
   "name": "makebox-ghl-lead-follow-up",
   "displayName": "Lead Follow-Up for GoHighLevel",
   "version": "0.1.0",
-  "description": "See which GoHighLevel leads are waiting for an answer, get a ready SMS or email for each one, and send only what you approve. Also finds leads that went quiet, sets reminders and shows who replied. Includes the full MakeBox connection to GoHighLevel, not only lead follow-up: contacts, conversations, calendars, deals, workflows, invoices, emails, social posts and more. One MakeBox plan covers all MakeBox plugins for GoHighLevel.",
+  "description": "See which GoHighLevel leads are waiting for an answer, get a ready SMS or email for each one, and send only what you approve. Also finds leads that went quiet, sets reminders and shows who replied. You get all MakeBox tools for GoHighLevel, not only lead follow-up: more than 700 actions for contacts, conversations, calendars, deals, workflows, invoices, emails, social posts and more. One MakeBox plan covers all the tools and all MakeBox plugins for GoHighLevel.",
   "author": {
     "name": "MakeBox AI",
     "email": "sales@makebox.ai",
@@ -41,7 +41,16 @@
     "highlevel",
     "leadconnector",
     "gohighlevel mcp",
+    "ghl mcp",
     "gohighlevel ai",
+    "ghl ai",
+    "gohighlevel api",
+    "gohighlevel integration",
+    "gohighlevel automation",
+    "high level crm",
+    "agency crm",
+    "crm assistant",
+    "crm automation",
     "crm",
     "makebox"
   ]

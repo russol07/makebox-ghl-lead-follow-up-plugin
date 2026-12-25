@@ -2,7 +2,7 @@
 
 Find the leads who are waiting for an answer, and answer them before they go elsewhere.
 
-You get the full MakeBox connection to GoHighLevel with this plugin, not only lead follow-up. One MakeBox plan covers every MakeBox plugin for GoHighLevel. [See them all](https://makebox.ai/gohighlevel-plugins).
+You get all MakeBox tools for GoHighLevel with this plugin, not only lead follow-up: more than 700 actions across your CRM. One MakeBox plan covers all the tools and every MakeBox plugin for GoHighLevel. [See them all](https://makebox.ai/gohighlevel-plugins).
 
 ## What you can do
 
